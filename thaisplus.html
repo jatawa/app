@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ไทยช่วยไทยพลัส</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --surface-hover: #1a1a1a;
+            --text: #e8e8e8;
+            --text-dim: #666;
+            --text-muted: #444;
+            --accent: #fff;
+            --border: #222;
+            --border-light: #333;
+            --gov: #e8e8e8;
+            --citizen: #888;
+            --input-bg: #0f0f0f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sukhumvit Set', 'Kanit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .header .subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        .header .ratio-badge {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 6px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            letter-spacing: 0.08em;
+        }
+
+        /* Input Section */
+        .input-section {
+            margin-bottom: 32px;
+        }
+
+        .input-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .input-wrapper {
+            position: relative;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--input-bg);
+            transition: border-color 0.3s ease;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--border-light);
+        }
+
+        .currency-symbol {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            pointer-events: none;
+        }
+
+        #priceInput {
+            width: 100%;
+            padding: 20px 20px 20px 48px;
+            font-size: 1.8rem;
+            font-weight: 200;
+            color: var(--text);
+            background: transparent;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            letter-spacing: 0.02em;
+        }
+
+        #priceInput::placeholder {
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* Quick Amount Buttons */
+        .quick-amounts {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .quick-btn:hover {
+            border-color: var(--border-light);
+            color: var(--text);
+            background: var(--surface);
+        }
+
+        .quick-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Results */
+        .results {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .result-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            border-color: var(--border-light);
+        }
+
+        .result-card.gov {
+            border-left: 3px solid var(--gov);
+        }
+
+        .result-card.citizen {
+            border-left: 3px solid var(--citizen);
+        }
+
+        .result-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-label .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 200;
+            color: var(--text);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .result-value .unit {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-left: 4px;
+            font-weight: 300;
+        }
+
+        .result-percent {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Summary Card */
+        .summary-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+        }
+
+        .summary-row:not(:last-child) {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        .summary-value {
+            font-size: 0.85rem;
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        /* Limits Warning */
+        .limits-section {
+            margin-bottom: 24px;
+        }
+
+        .limit-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .limit-card.warning {
+            border-color: #444;
+            background: #1a1a1a;
+        }
+
+        .limit-card.danger {
+            border-color: #553333;
+            background: #1a1010;
+        }
+
+        .limit-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .limit-name {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+        }
+
+        .limit-status {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        .limit-amount {
+            font-size: 0.9rem;
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        /* Visual Bar */
+        .visual-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 8px;
+            position: relative;
+        }
+
+        .visual-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .visual-fill.gov-fill {
+            background: var(--gov);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .visual-fill.citizen-fill {
+            background: var(--citizen);
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state p {
+            font-size: 0.85rem;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer p {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            line-height: 1.8;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-card {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .result-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+
+            #priceInput {
+                font-size: 1.5rem;
+                padding: 18px 18px 18px 44px;
+            }
+
+            .result-value {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* Number input hide arrows */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>ไทยช่วยไทยพลัส</h1>
+            <p class="subtitle">ไม่ใช่เว็บไซต์ทางการ · ข้อมูลเพื่อการวางแผนส่วนตัว</p>
+            <div class="ratio-badge">รัฐ 60% · ประชาชน 40%</div>
+        </div>
+
+        <!-- Input -->
+        <div class="input-section">
+            <label class="input-label">ราคาสินค้า</label>
+            <div class="input-wrapper">
+                <span class="currency-symbol">฿</span>
+                <input 
+                    type="number" 
+                    id="priceInput" 
+                    placeholder="0" 
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                    autofocus
+                >
+            </div>
+            <div class="quick-amounts">
+                <button class="quick-btn" onclick="setAmount(100)">100</button>
+                <button class="quick-btn" onclick="setAmount(200)">200</button>
+                <button class="quick-btn" onclick="setAmount(500)">500</button>
+                <button class="quick-btn" onclick="setAmount(1000)">1,000</button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="resultsArea">
+            <div class="empty-state">
+                <p>ใส่ราคาสินค้าเพื่อดูการคำนวณ<br>รัฐจ่าย 60% · คุณจ่าย 40%</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>จำกัด 200 บาท/วัน · 1,000 บาท/เดือน (ที่ประชาชนจ่าย)<br>
+            มิ.ย. - ก.ย. 2569 · ผ่านแอปเป๋าตัง</p>
+        </div>
+    </div>
+
+    <script>
+        const priceInput = document.getElementById('priceInput');
+        const resultsArea = document.getElementById('resultsArea');
+
+        const DAILY_LIMIT = 200;
+        const MONTHLY_LIMIT = 1000;
+
+        function formatNumber(num) {
+            return num.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        }
+
+        function setAmount(amount) {
+            priceInput.value = amount;
+            calculate();
+            priceInput.focus();
+        }
+
+        function calculate() {
+            const price = parseFloat(priceInput.value);
+
+            if (!price || price <= 0) {
+                resultsArea.innerHTML = `
+                    <div class="empty-state">
+                        <p>ใส่ราคาสินค้าเพื่อดูการคำนวณ<br>รัฐจ่าย 60% · คุณจ่าย 40%</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const govPay = price * 0.6;
+            const citizenPay = price * 0.4;
+
+            const dailyPercent = Math.min((citizenPay / DAILY_LIMIT) * 100, 100);
+            const monthlyPercent = Math.min((citizenPay / MONTHLY_LIMIT) * 100, 100);
+
+            const isOverDaily = citizenPay > DAILY_LIMIT;
+            const isOverMonthly = citizenPay > MONTHLY_LIMIT;
+
+            let limitHTML = '';
+
+            if (isOverDaily || isOverMonthly) {
+                limitHTML = `
+                    <div class="limits-section">
+                        ${isOverDaily ? `
+                        <div class="limit-card danger">
+                            <div class="limit-info">
+                                <span class="limit-name">เกินวงเงินต่อวัน</span>
+                                <span class="limit-status">จำกัด ${formatNumber(DAILY_LIMIT)} บาท/วัน</span>
+                            </div>
+                            <span class="limit-amount">+${formatNumber(citizenPay - DAILY_LIMIT)}</span>
+                        </div>
+                        ` : `
+                        <div class="limit-card ${dailyPercent > 80 ? 'warning' : ''}">
+                            <div class="limit-info">
+                                <span class="limit-name">วงเงินต่อวัน</span>
+                                <span class="limit-status">${formatNumber(citizenPay)} / ${formatNumber(DAILY_LIMIT)} บาท</span>
+                            </div>
+                            <span class="limit-amount">${dailyPercent.toFixed(0)}%</span>
+                        </div>
+                        `}
+
+                        ${isOverMonthly ? `
+                        <div class="limit-card danger">
+                            <div class="limit-info">
+                                <span class="limit-name">เกินวงเงินต่อเดือน</span>
+                                <span class="limit-status">จำกัด ${formatNumber(MONTHLY_LIMIT)} บาท/เดือน</span>
+                            </div>
+                            <span class="limit-amount">+${formatNumber(citizenPay - MONTHLY_LIMIT)}</span>
+                        </div>
+                        ` : `
+                        <div class="limit-card ${monthlyPercent > 80 ? 'warning' : ''}">
+                            <div class="limit-info">
+                                <span class="limit-name">วงเงินต่อเดือน</span>
+                                <span class="limit-status">${formatNumber(citizenPay)} / ${formatNumber(MONTHLY_LIMIT)} บาท</span>
+                            </div>
+                            <span class="limit-amount">${monthlyPercent.toFixed(0)}%</span>
+                        </div>
+                        `}
+                    </div>
+                `;
+            } else {
+                limitHTML = `
+                    <div class="limits-section">
+                        <div class="limit-card ${dailyPercent > 80 ? 'warning' : ''}">
+                            <div class="limit-info">
+                                <span class="limit-name">วงเงินต่อวัน</span>
+                                <span class="limit-status">${formatNumber(citizenPay)} / ${formatNumber(DAILY_LIMIT)} บาท</span>
+                            </div>
+                            <span class="limit-amount">${dailyPercent.toFixed(0)}%</span>
+                        </div>
+                        <div class="limit-card ${monthlyPercent > 80 ? 'warning' : ''}">
+                            <div class="limit-info">
+                                <span class="limit-name">วงเงินต่อเดือน</span>
+                                <span class="limit-status">${formatNumber(citizenPay)} / ${formatNumber(MONTHLY_LIMIT)} บาท</span>
+                            </div>
+                            <span class="limit-amount">${monthlyPercent.toFixed(0)}%</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            resultsArea.innerHTML = `
+                <div class="results">
+                    <div class="result-card gov">
+                        <div class="result-label">
+                            <span class="dot" style="background: var(--gov);"></span>
+                            รัฐจ่าย
+                        </div>
+                        <div class="result-value">
+                            ${formatNumber(govPay)}<span class="unit">บาท</span>
+                        </div>
+                        <div class="result-percent">60% ของราคาสินค้า</div>
+                    </div>
+
+                    <div class="result-card citizen">
+                        <div class="result-label">
+                            <span class="dot" style="background: var(--citizen);"></span>
+                            คุณจ่าย
+                        </div>
+                        <div class="result-value">
+                            ${formatNumber(citizenPay)}<span class="unit">บาท</span>
+                        </div>
+                        <div class="result-percent">40% ของราคาสินค้า</div>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-row">
+                        <span class="summary-label">ราคาสินค้า</span>
+                        <span class="summary-value">฿${formatNumber(price)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">ส่วนลดจากรัฐ</span>
+                        <span class="summary-value">-฿${formatNumber(govPay)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">คุณประหยัดได้</span>
+                        <span class="summary-value" style="color: var(--gov);">฿${formatNumber(govPay)}</span>
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <div class="visual-bar">
+                            <div class="visual-fill gov-fill" style="width: 60%;"></div>
+                            <div class="visual-fill citizen-fill" style="width: 40%;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 6px;">
+                            <span style="font-size: 0.6rem; color: var(--text-muted);">รัฐ 60%</span>
+                            <span style="font-size: 0.6rem; color: var(--text-muted);">คุณ 40%</span>
+                        </div>
+                    </div>
+                </div>
+
+                ${limitHTML}
+            `;
+        }
+
+        // Event listeners
+        priceInput.addEventListener('input', calculate);
+
+        // Auto-calculate on load if there's a value
+        if (priceInput.value) {
+            calculate();
+        }
+    </script>
+</body>
+</html>
